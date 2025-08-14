@@ -1,38 +1,47 @@
-.App {
-  text-align: center;
+html, body, header {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  width: 100%;
+  overflow-x: hidden; /* 横スクロール防止 */
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+*, *::before, *::after {
+  box-sizing: inherit;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+/* global.css */
+:root {
+  --vw: 100vw; /* 初期値 */
+}
+
+.fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--vw); /* 実際の表示幅 */
+  background: white;
+  z-index: 999;
+}
+.responsive-break span {
+  display: inline; /* PCでは横並び */
+}
+
+@media (max-width: 768px) {
+  .responsive-break span {
+    display: block; /* スマホでは改行 */
+  }
+}
+/* PCでは普通 */
+.responsive-break li {
+  margin-bottom: 0;
+}
+
+/* スマホだけ li の後に改行（下の隙間）を追加 */
+@media (max-width: 768px) {
+  .responsive-break li {
+    display: block;        /* 改行させる */
+    margin-bottom: 1rem;   /* liの後に隙間を追加 */
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
